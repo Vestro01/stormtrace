@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StormTrace – Real-time storm incident monitoring</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">StormTrace</div>
+      <div class="logo-sub">Real-time storm incident monitoring</div>
+    </div>
+
+    <div class="header-center">
+      <div class="view-toggle">
+        <button class="toggle-btn active" id="btn-list-view">List</button>
+        <button class="toggle-btn" id="btn-map-view">Map</button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <span class="username">Christian</span>
+      <button class="btn-outline-danger" id="btn-clear">Clear All Data</button>
+      <button class="btn-ghost" id="btn-signout">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- LIST VIEW -->
+  <main class="main-content" id="list-view">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title-row">
+          <h2 class="card-title">Storm Alerts</h2>
+          <span class="total-count" id="total-count">Loading...</span>
+        </div>
+        <div class="card-actions">
+          <span class="live-dot">● Live</span>
+          <button class="btn-refresh" id="btn-refresh">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label class="filter-label">Type</label>
+          <div class="filter-pills" id="type-filters">
+            <button class="pill active" data-filter="all">All</button>
+            <button class="pill" data-filter="Tornado Warning">Tornado</button>
+            <button class="pill" data-filter="Severe Thunderstorm Warning">Thunderstorm</button>
+            <button class="pill" data-filter="Flash Flood Warning">Flood</button>
+            <button class="pill" data-filter="Winter Storm Warning">Winter</button>
+          </div>
+        </div>
+        <div class="filter-group" style="margin-left:auto">
+          <input type="text" class="search-input" id="search-input" placeholder="Search address, county, agency..." />
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>TYPE</th>
+              <th>AREA</th>
+              <th>STATE</th>
+              <th>AGENCY</th>
+              <th>RECEIVED</th>
+              <th>STATUS</th>
+              <th>SEVERITY</th>
+              <th>LEAD POSSIBILITY</th>
+              <th>RECORDED</th>
+            </tr>
+          </thead>
+          <tbody id="alerts-tbody">
+            <tr>
+              <td colspan="9" class="loading-cell">
+                <div class="loading-spinner">
+                  <div class="spinner"></div>
+                  <span>Fetching live alerts...</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination" id="pagination">
+        <button class="page-btn" id="btn-prev" disabled>Previous</button>
+        <span class="page-info" id="page-info">Page 1</span>
+        <button class="page-btn primary" id="btn-next">Next</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- MAP VIEW -->
+  <div class="map-view hidden" id="map-view">
+    <div id="map"></div>
+
+    <div class="map-controls">
+      <button class="map-layer-btn active" id="btn-alerts-layer">Alerts</button>
+      <button class="map-layer-btn" id="btn-hail-layer">Hail</button>
+      <button class="map-layer-btn" id="btn-radar-layer">Radar</button>
+    </div>
+
+    <div class="map-legend">
+      <div class="legend-title">Hail Size</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#fef3c7;border-color:#d97706"></span>&lt; 1"</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#fed7aa;border-color:#ea580c"></span>1–2"</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#fca5a5;border-color:#dc2626"></span>2–3"</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#991b1b;border-color:#7f1d1d"></span>&gt; 3"</div>
+    </div>
+
+    <div class="map-search">
+      <input type="text" id="location-input" placeholder="Go to location..." />
+      <button id="location-btn">Go</button>
+    </div>
+  </div>
+
+  <!-- ALERT DETAIL MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="alert-modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Alert Details</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
